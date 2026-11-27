@@ -13,6 +13,12 @@ export default function WorkPage() {
       <Link href={`/work/${p.slug}`}><Image className={styles.thumb} src={p.pages[0].src} alt={p.pages[0].alt} width={720} height={450} sizes="(max-width:640px) 88vw, 45vw" quality={68} /></Link>
       <span className={styles.meta}>{p.status} · {p.period}</span><h2><Link href={`/work/${p.slug}`}>{caseNotes[p.slug].title}</Link></h2><p>{p.description}</p>
     </div>)}</div>
-    <section><h2>从案例到你的项目</h2><p>同一行业也有不同的资料、更新频率和咨询流程。案例用于讨论方向，实际页面与功能按你的需求确定。</p><Link href="/services">查看网站开发服务</Link></section>
+    <section><h2>从案例到你的项目</h2><p>同一行业也有不同的资料、更新频率和咨询流程。案例用于讨论方向，实际页面与功能按你的需求确定。</p>
+      <ul>
+        <li><Link href="/services/company-website">企业官网建设：产品目录与资料准备</Link></li>
+        <li><Link href="/services/international-website">外贸独立站：英文产品页与询盘流程</Link></li>
+      </ul>
+      <Link href="/services">查看网站开发服务</Link>
+    </section>
   </ContentShell>;
 }

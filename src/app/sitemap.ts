@@ -13,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap(path => {
     const zh = siteUrl + (path === "/" ? "" : path);
     const en = siteUrl + `/en${path === "/" ? "" : path}`;
-    return [zh, en].map(url => ({ url, lastModified: ["/", "/about", "/services"].includes(path) || url === en ? "2026-11-06" : guides.find(g => path === `/guides/${g.slug}`)?.updated ?? (updated.has(path) ? "2026-11-05" : contentUpdated), alternates: { languages: { "zh-CN": zh, en } } }));
+    const revised = ["/work", "/services/company-website", "/services/international-website"].includes(path);
+    return [zh, en].map(url => {
+      const previousDate = ["/", "/about", "/services"].includes(path) || url === en ? "2026-11-06" : guides.find(g => path === `/guides/${g.slug}`)?.updated ?? (updated.has(path) ? "2026-11-05" : contentUpdated);
+      return { url, lastModified: revised ? "2026-11-27" : previousDate, alternates: { languages: { "zh-CN": zh, en } } };
+    });
   });
 }

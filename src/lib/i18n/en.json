@@ -611,5 +611,15 @@
   "独立网站设计师与全栈开发者，提供企业官网、外贸独立站和 Next.js 定制开发。": "Independent website designer and full-stack developer offering business websites, international websites and custom Next.js development.",
   "项目咨询": "Project enquiries",
   "业务邮箱": "Business email",
-  "业务邮箱：": "Business email:"
+  "业务邮箱：": "Business email:",
+  "制造业官网怎样把产品讲清楚？看瑞和的五个页面": "How five Ruihe pages explain a manufacturer's products",
+  "衡水瑞和展示铁路、电力配件和接触网设备。我把产品中心和“制造与质量”拆成两页：采购先按设备类别找产品，再单独核对生产与质检能力。首页引导到这两页，企业介绍和联系页分别回答“谁在供货”和“向谁询价”。": "Ruihe supplies railway and electrical fittings and overhead contact-line equipment. I separated the product catalogue from manufacturing and quality. Buyers can find a product family first, then check how it is made and inspected. The company profile identifies the supplier, and the contact page gives buyers a place to enquire.",
+  "准备自己的官网时，可以先挑一个主力型号，把型号、适用场景、规格表、实物图和咨询方式放在一起。验收时请一位不熟悉产品的同事用手机从首页找这个型号，看他能否找到参数并联系到对应的人。": "To scope your own site, start with one representative model and collect its use case, specification sheet, product photo and enquiry contact. At acceptance, ask a colleague unfamiliar with the range to find that model from the homepage on a phone, check its specifications and reach the right person.",
+  "查看瑞和官网的产品中心、制造与质量及联系页": "See Ruihe’s catalogue, manufacturing and contact pages",
+  "家具外贸独立站怎样接住一封询价？": "How should a furniture export website handle a quote request?",
+  "SUXIN Furniture 的首页设计稿先用空间图展示家具，再按产品系列、工艺和项目案例组织内容，最后给出合作入口。采购看中一张场景图后，需要认出图里的系列，才能在第一封邮件里说清要问哪件产品。这个案例目前公开的是设计稿。": "The SUXIN Furniture homepage design introduces the furniture in room settings, then presents collections, craftsmanship, projects and a trade contact. A buyer who likes a room photograph needs to identify the collection before asking about a particular piece. The published example is a design in progress.",
+  "如果你的业务以批量询价为主，先选一个系列做样页：用英文标清型号、尺寸单位、可选材料和样品政策。询价入口带上产品型号，再请买家填写数量与目的地。上线验收时发一封测试询价，确认业务邮箱收到完整信息，并能直接回复买家。": "For wholesale enquiries, pilot one collection. List model codes, dimensions with units, material choices and sample terms in English. Carry the model code into the enquiry and ask for quantity and destination. Before launch, send a test request and verify that sales receives the details and can reply directly to the buyer.",
+  "查看 SUXIN 家具外贸站首页设计稿": "View the SUXIN export furniture homepage design",
+  "企业官网建设：产品目录与资料准备": "Business websites: plan the catalogue and prepare your content",
+  "外贸独立站：英文产品页与询盘流程": "Export websites: English product pages and buyer enquiries"
 }
