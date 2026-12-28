@@ -30,6 +30,7 @@
 .list p { font-size: 15px; }
 .meta { display: block; margin-bottom: 12px; font-size: 13px; color: var(--brand-slate); }
 .cover { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; object-position: top; border: 1px solid var(--brand-line); background: var(--brand-paper-cool); }
+.detail { display:block; width:100%; height:auto; border:1px solid var(--brand-line); }
 .thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; margin-bottom: 22px; border: 1px solid var(--brand-line); }
 .question { padding: 20px 0; border-bottom: 1px solid var(--brand-line); }
 .question p { margin-bottom: 0; }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseUpdated } from "@/lib/case-notes";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { guides } from "@/lib/guides";
@@ -13,10 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap(path => {
     const zh = siteUrl + (path === "/" ? "" : path);
     const en = siteUrl + `/en${path === "/" ? "" : path}`;
-    const revised = ["/work", "/services/company-website", "/services/international-website"].includes(path);
+    const revised = ["/services/company-website", "/services/international-website"].includes(path);
     return [zh, en].map(url => {
       const previousDate = ["/", "/about", "/services"].includes(path) || url === en ? "2026-11-06" : guides.find(g => path === `/guides/${g.slug}`)?.updated ?? (updated.has(path) ? "2026-11-05" : contentUpdated);
-      return { url, lastModified: revised ? "2026-11-27" : previousDate, alternates: { languages: { "zh-CN": zh, en } } };
+      const isCase = path.startsWith("/work/");
+      return { url, ...(isCase && { images: [siteUrl + "/images/cases/" + path.slice(6) + ".webp"] }),
+        lastModified: isCase || path === "/work" ? caseUpdated : revised ? "2026-11-27" : previousDate, alternates: { languages: { "zh-CN": zh, en } } };
     });
   });
 }

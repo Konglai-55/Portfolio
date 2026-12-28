@@ -56,6 +56,14 @@ for (const path of expected) {
     }
   }
   if (original.startsWith("/work/")) {
+    const key = original.slice("/work/".length);
+    const root = "https://blog.mjjmc.xyz/";
+    const blog = { "hill-nairobi": "hospital-website-navigation", "pixel-cafe-montreal": "pixel-cafe-gallery",
+      "ruihe-engineering": "factory-product-catalog", "suxin-furniture": "inquiry" }[key];
+    for (const target of [blog, "ask?from="+blog, "website-cost?from="+blog+"#budget"])
+      assert.ok(html.includes(`href="${root}${target}"`), path + " missing " + target);
+    assert.ok(html.includes(`property="og:image" content="${origin}/images/cases/${key}.webp"`), path + " preview image");
+    assert.ok(html.includes(key + "-detail.webp"), path + " supporting image");
     const image = html.match(/<img\b[^>]*src="([^"]+)"/)?.[1]?.replaceAll("&amp;", "&");
     assert.ok(image?.startsWith("/_next/image?url=%2Fimages%2F"), path + " cover must use bundled image");
     const cover = await fetch(new URL(image, base), { headers: { accept: "image/webp" }, signal: AbortSignal.timeout(30000) });
