@@ -30,6 +30,6 @@ export function ContentShell({ title, intro, path, section, children, schema, lo
         <div className={styles.body}>{children}</div>
       </article>
     </main>
-    <footer className={styles.footer}><p>梁熙坤 · 设计师与全栈开发者</p><p>以设计建立表达，以工程保证落地。</p><Link href="/#contact">沟通项目需求</Link><span>© 2026 形构 Form × Build</span></footer>
+    <footer className={styles.footer}><p>梁熙坤 · 设计师与全栈开发者</p><Link href="/work">网站设计作品集</Link><Link href="/#contact">沟通项目需求</Link><span>© 2027 形构 Form × Build</span></footer>
   </div>, locale);
 }

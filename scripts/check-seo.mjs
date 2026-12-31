@@ -22,6 +22,8 @@ const graph = new Map();
 const titles = new Set();
 const descriptions = new Set();
 const searchIntents = {
+  "/work": { title: "网站设计作品集", heading: "网站设计作品集" },
+  "/en/work": { title: "web design portfolio", heading: "web design portfolio" },
   "/": { title: "网站制作", heading: "网站制作" },
   "/services": { title: "网站制作", heading: "网站制作" },
   "/services/company-website": { title: "企业官网建设", heading: "企业官网建设" },
@@ -110,6 +112,30 @@ for (const path of expected) {
     }
     assert.ok(html.includes('id="project-fit"'), path + " visible project-fit answers");
   }
+  if (original === "/" || original === "/work") {
+    const live = [...html.matchAll(/<a [^>]*href="(https:\/\/xinggou\.mjjmc\.xyz\/(?:sites\/[^"]+|islet|pulse|louma))"[^>]*><span><img /g)].map(r => r[1]);
+    assert.equal(live.length, 10, path + " expected ten server-rendered covers");
+    assert.equal(new Set(live).size, 10);
+    if (original === "/work") {
+      const items = entities.find(e => e["@type"] === "ItemList")?.itemListElement;
+      assert.equal(items?.length, 14, path);
+      assert.deepEqual(items.slice(0, 10).map(i => i.url), live);
+      for (const item of items.slice(10)) {
+        assert.ok(html.includes(`href="${new URL(item.url).pathname}"`), item.url);
+      }
+      assert.ok(html.includes('href="#cases"') && html.includes('id="cases"'));
+    }
+  }
+  if (["/services/company-website", "/services/international-website"].includes(original)) {
+    const source = original.endsWith("/company-website") ? "factory-product-catalog" : "inquiry";
+    assert.ok(html.includes(`href="https://blog.mjjmc.xyz/website-cost?from=${source}#budget"`));
+    assert.ok(html.includes(`href="https://blog.mjjmc.xyz/ask?from=${source}"`));
+    assert.ok(html.includes("-detail.webp") && html.includes('href="mailto:'));
+  }
+  if (en) {
+    for (const match of html.matchAll(/<meta (?:property="og:|name="twitter:)(?:title|description)" content="([^"]*)"/g))
+      assert.ok(!/\p{Script=Han}/u.test(match[1]), path + " translated share metadata");
+  }
   if (original !== "/") assert.ok(entities.some(e => e["@type"] === "BreadcrumbList"), path);
   if (original.startsWith("/services/")) assert.ok(entities.some(e => e["@type"] === "Service"), path);
   if (original.startsWith("/work/")) assert.ok(entities.some(e => e["@type"] === "CreativeWork"), path);
@@ -148,7 +174,7 @@ for (const path of ["/", "/services/company-website", "/work/ruihe-engineering"]
 }
 console.log(`PASS ${expected.length} pages: metadata, schema, HTML link discovery, sitemap, index rules, Googlebot access and unknown-route 404s`);
 
-for (const [language, cookie, location] of [["en-US,en;q=.9", "", "/en"], ["zh-TW,en;q=.8", "", null], ["en-US", "portfolio-language=zh", null], ["zh-CN", "portfolio-language=en", "/en"], ["en;q=0,zh;q=.5", "", null]]) {
+for (const [language, cookie, location] of [["en-US,en;q=.9", "", new URL(base).origin === origin ? null : "/en"], ["zh-TW,en;q=.8", "", null], ["en-US", "portfolio-language=zh", null], ["zh-CN", "portfolio-language=en", "/en"], ["en;q=0,zh;q=.5", "", null]]) {
   const r = await fetch(new URL("/", base), { redirect: "manual", headers: { "accept-language": language, cookie } });
   assert.equal(r.status, location ? 307 : 200, `language ${language} / ${cookie}`);
   if (location) assert.equal(new URL(r.headers.get("location"), base).pathname, location);

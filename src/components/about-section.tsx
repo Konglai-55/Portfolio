@@ -36,7 +36,7 @@ const capabilities = [
     title: "Web 开发",
     english: "Engineering",
     caption: "稳定、快速、易维护",
-    detail: "以现代前端架构构建兼顾性能、搜索表现与长期维护的产品。",
+    detail: "做这类图库，我会把缩略图和原图分开加载。顾客先挑图，点开再看清每一格。",
     tags: ["Next.js", "性能优化", "SEO"],
   },
   {
@@ -44,7 +44,7 @@ const capabilities = [
     title: "视觉设计",
     english: "Design",
     caption: "清晰、美观、有辨识度",
-    detail: "从信息层级到交互动效，为产品建立统一且鲜明的视觉语言。",
+    detail: "便签可以歪一点，拼豆的格线得是正的。难度和尺寸放在同一处，挑起来省眼力。",
     tags: ["UI / UX", "设计系统", "交互动效"],
   },
   {
@@ -52,7 +52,7 @@ const capabilities = [
     title: "全栈交付",
     english: "Delivery",
     caption: "从需求到部署与维护",
-    detail: "覆盖架构、接口、数据与上线流程，持续保障项目稳定运行。",
+    detail: "在编辑页把旧图和上传表单并排放好，店主添图时能照着上一张填。",
     tags: ["API 与数据", "部署上线", "长期维护"],
   },
 ] as const;
@@ -132,7 +132,7 @@ export function AboutSection() {
             了解我 / About
           </p>
           <p className={styles.manifestoText} data-scrub-text>
-            美术出身，五年独立开发。我用审美塑造形式，用工程完成表达——从需求、设计、开发到上线维护，一个人对最终结果负责。
+            我学的是美术，后来开始写代码。做图纸墙时，顾客看到的是一张张别在软木板上的图案，我还得替店主想好明天怎么换图。
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export function AboutSection() {
         {/* Capabilities */}
         <div className={styles.blockHead} data-reveal="soft">
           <span>Core capabilities</span>
-          <h2 data-reveal="title">三种能力，一条完整链路。</h2>
+          <h2 data-reveal="title">一张图，从哪里来？</h2>
         </div>
         <div className={styles.capabilities}>
           {capabilities.map((item) => (
@@ -205,12 +205,12 @@ export function AboutSection() {
           <div data-reveal="left">
             <p className={styles.kicker}>为何选择我 / How it works</p>
             <h2 data-reveal="title">
-              一个负责人，
-              <span>按需组成一支专业团队。</span>
+              平时和我聊，
+              <span>需要时再请搭档。</span>
             </h2>
           </div>
           <p data-reveal="right">
-            不需要在个人开发者与高成本团队之间取舍。项目由我统一负责，专业能力随实际需求灵活扩展。
+            你一直和我对接。涉及额外人手时，我先把谁做哪部分、要多长时间、费用怎么算写进报价。
           </p>
         </div>
 
@@ -259,7 +259,7 @@ export function AboutSection() {
               <span>压缩成本？</span>
             </h2>
             <p className={styles.costLead}>
-              压缩的是流程损耗，<em>不是设计与开发质量。</em>
+              设计和开发由我跟进，<em>少一次转述，少一轮返工。</em>
             </p>
             <ul className={styles.principles}>
               {principles.map((item, index) => (

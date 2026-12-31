@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale } from "./locale-provider";
 import { localize } from "@/lib/i18n";
 
 import { MoveHorizontal } from "lucide-react";
 import { projects } from "@/lib/projects";
+import { interactiveWork } from "./interactive-work";
 import { WorkShowcase } from "./work-showcase";
 import styles from "./work-section.module.css";
 
@@ -52,14 +54,14 @@ export function WorkSection() {
           <div className={styles.heading} data-reveal="left">
             <p>我的作品 / Selected archive</p>
             <h2 data-reveal="title">
-              作品不是截图，
-              <span>是被解决的问题。</span>
+              先挑一个座位，
+              <span>看舞台换个角度。</span>
             </h2>
           </div>
 
           <div className={styles.galleryIntro} data-reveal="right">
             <p>
-              每个项目将完整呈现目标、设计判断、技术实现与交付成果，而不是只展示最终画面。
+              十个可以亲手试的网站。去回声音乐厅换个座位，或在《过片》挑几格底片，印一张自己的接触印样。
             </p>
             <div className={styles.scrollCue}>
               <MoveHorizontal size={18} strokeWidth={1.4} aria-hidden="true" />
@@ -71,6 +73,7 @@ export function WorkSection() {
           </div>
         </div>
 
+        {interactiveWork(true)}
       </div>
 
       <WorkShowcase projects={projects} />
@@ -85,13 +88,12 @@ export function WorkSection() {
             <div>
               <p>Beyond the selected four / 更多作品</p>
               <h3 id="more-works-title">
-                远不止这四个，
-                <span>更多经验仍在持续发生。</span>
+                同是做官网，
+                <span>难点各不相同。</span>
               </h3>
             </div>
             <p>
-              目前已开发 20 家制造业官网、50 家外贸独立站及 100
-              家企业官网。更细分的行业、更复杂的功能与不同阶段的网站需求，也有对应的落地经验。
+              做铁路配件目录，先要弄清采购怎么找零件。换成蒙特利尔的拼豆店，我更在意店主明天添一张新图要填几次。
             </p>
           </div>
         </div>
@@ -125,14 +127,14 @@ export function WorkSection() {
 
         <div className={`${styles.container} ${styles.moreWorksFooter}`}>
           <span>Different industry · Different scale · Same ownership</span>
-          <p>不套模板，按行业、受众、功能与交付阶段重新组织解决方案。</p>
+          <p><Link href="/work#cases">对照四个项目的界面和设计手记</Link></p>
         </div>
       </div>
 
       <div className={styles.container}>
         <footer className={styles.archiveFooter} data-reveal="soft">
           <span>Form × Build · Selected archive</span>
-          <p>真实项目持续更新，当前展示四个代表案例。</p>
+          <p><Link href="/work">查看网站设计作品集</Link></p>
         </footer>
       </div>
     </section>

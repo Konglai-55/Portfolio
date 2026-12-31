@@ -126,12 +126,12 @@ export function ContactSection() {
             Let&apos;s make something meaningful.
           </p>
           <h2 className={styles.title} data-reveal="title">
-            让想法，
-            <span>成为作品。</span>
+            有旧网站？
+            <span>发个链接给我。</span>
           </h2>
           <p className={styles.heroCopy} data-reveal="soft">
-            如果你正在寻找兼顾视觉表达、开发质量与交付效率的合作方式，欢迎聊聊你的项目目标。
-            <small>从一次清晰的沟通开始 · 优先推荐通过微信联系</small>
+            告诉我哪一页最难用，或哪件产品总要在微信里再解释一遍。第一次做网站，发一页产品资料也行。
+            <small>微信或邮件都可以。资料里的客户信息记得打码。</small>
           </p>
         </div>
 
@@ -254,12 +254,11 @@ export function ContactSection() {
               个人简介 / Profile
             </p>
             <h3 data-reveal="title">
-              设计的感知，
-              <span>工程的确定性。</span>
+              从画画，
+              <span>到写代码。</span>
             </h3>
             <p className={styles.biography} data-reveal="soft">
-              美术出身，拥有 5 年以上独立开发经验，长期专注于 Web
-              开发、前端视觉设计与全栈网站建设。能够从需求分析、视觉设计、技术架构到开发部署与后期维护，独立完成兼顾用户体验、视觉表现、性能与业务目标的网站项目。
+              我学美术出身，做了五年多独立开发。现在画页面时，我会顺手把它想成一张后台表单。今天照片和标题刚好配得上，下个月店员换了一张竖图、填了一个很长的名字，它还好看吗？
             </p>
           </article>
 

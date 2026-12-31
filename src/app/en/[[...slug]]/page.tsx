@@ -48,9 +48,12 @@ async function resolve(params: Promise<{ slug?: string[] }>) {
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { path, metadata } = await resolve(params);
+  if (path === "/") return {};
   const translated = localize(metadata, "en") as Metadata;
+  const title = `${translated.title} | Liang Xikun`;
   return { ...translated, alternates: { canonical: `/en${path === "/" ? "" : path}`, languages: { "zh-CN": path, en: `/en${path === "/" ? "" : path}`, "x-default": path } },
-    openGraph: { ...translated.openGraph, locale: "en_US", url: `/en${path === "/" ? "" : path}` } };
+    openGraph: { ...translated.openGraph, title, locale: "en_US", url: `/en${path}` },
+    twitter: { ...translated.twitter, title } };
 }
 export default async function EnglishPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { path, page } = await resolve(params);

@@ -14,12 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap(path => {
     const zh = siteUrl + (path === "/" ? "" : path);
     const en = siteUrl + `/en${path === "/" ? "" : path}`;
-    const revised = ["/services/company-website", "/services/international-website"].includes(path);
+    const revised = ["/", "/work", "/services", "/services/company-website", "/services/international-website"].includes(path);
     return [zh, en].map(url => {
       const previousDate = ["/", "/about", "/services"].includes(path) || url === en ? "2026-11-06" : guides.find(g => path === `/guides/${g.slug}`)?.updated ?? (updated.has(path) ? "2026-11-05" : contentUpdated);
       const isCase = path.startsWith("/work/");
       return { url, ...(isCase && { images: [siteUrl + "/images/cases/" + path.slice(6) + ".webp"] }),
-        lastModified: isCase || path === "/work" ? caseUpdated : revised ? "2026-11-27" : previousDate, alternates: { languages: { "zh-CN": zh, en } } };
+        lastModified: revised ? "2027-01-01" : isCase ? caseUpdated : previousDate, alternates: { languages: { "zh-CN": zh, en } } };
     });
   });
 }

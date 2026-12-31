@@ -20,16 +20,16 @@ const slides = [
   {
     id: "designer",
     role: "设计师",
-    copy: "网站制作，先理解业务，再让品牌拥有清晰表达。",
-    phrases: ["网站制作，", "先理解业务，", "再让品牌", "拥有清晰表达。"],
+    copy: "网站制作，从客户的第一封来信开始。",
+    phrases: ["网站制作，", "从客户的", "第一封来信", "开始。"],
     image: "/images/hero-designer-studio.png",
     alt: "阳光洒进画室，一位设计师正在窗边创作",
   },
   {
     id: "developer",
     role: "开发者",
-    copy: "定制开发，从需求出发，让企业官网真正稳定运行。",
-    phrases: ["定制开发，", "从需求出发，", "让企业官网", "真正稳定运行。"],
+    copy: "点下「发送」，这封询价信去了哪里？",
+    phrases: ["点下「发送」，", "这封询价信", "去了", "哪里？"],
     image: "/images/hero-developer-night.png",
     alt: "夜晚的城市窗景前，一位开发者正在桌前工作",
   },
@@ -89,8 +89,8 @@ function HeroCopy({
       </Heading>
 
       <p className={styles.serviceCopy} data-hero-supporting>
-        独立开发者负责企业官网、外贸独立站与全栈开发。
-        <small>From visual direction to full-stack delivery.</small>
+        我是梁熙坤，独立设计和开发企业官网、外贸独立站。
+        <small>Liang Xikun · Web designer & developer</small>
       </p>
 
       <div className={styles.actions} data-hero-supporting>
