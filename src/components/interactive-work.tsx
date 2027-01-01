@@ -3,6 +3,7 @@ import styles from "./interactive-work.module.css";
 
 const studio = "https://xinggou.mjjmc.xyz";
 export const exhibits = [
+  { key: "vyra", name: "越岚航空 VYRA", action: "转动货运无人机，看看货舱怎么拆。再切换两条路线，算算直飞能少走多远。", alt: "越岚 V12 货运无人机飞过暮色中的滨江城市" },
   { key: "torq", name: "砺矩动力 TORQ", action: "拆开机械臂的肘关节，量一量线束要穿过多大的孔，再选电机。", alt: "砺矩 T85 关节电机的铜线圈与中空走线" },
   { key: "tidal", name: "潮汐观测 Tidal", action: "拖动时光镜，找出黄河的旧入海口，再为一段海岸安排复测。", alt: "黄河三角洲两期卫星影像中的新旧河道" },
   { key: "packgo", name: "打包走 Packgo", action: "在微缩仓库里拣三单货。合在一起走一趟，能少走几米？", alt: "打包走的三排彩色货架、打包台和拣货单" },
@@ -23,7 +24,8 @@ export const exhibits = [
   return {
     ...item,
     url: studio + (study ? "/" : "/sites/") + item.key,
-    image: studio + "/media/" + (study ? "studies/" : "company/") + item.key + ".webp" + version,
+    image: item.key === "vyra" ? studio + "/media/vyra/cover.webp?v=20270102"
+      : studio + "/media/" + (study ? "studies/" : "company/") + item.key + ".webp" + version,
   };
 });
 
@@ -34,8 +36,8 @@ export function interactiveWork(home = false) {
       {exhibits.map((item, i) => (
         <a key={item.key} href={item.url} hrefLang="zh-CN">
           <span>
-            <Image src={item.image} alt={item.alt} width={1280} height={800} unoptimized
-              loading={!home && i < 3 ? "eager" : "lazy"} />
+            <Image src={item.image} alt={item.alt} width={1280} height={item.key === "vyra" ? 720 : 800} unoptimized
+              loading={!home && i === 0 ? "eager" : "lazy"} />
           </span>
           <b>{item.name}<i aria-hidden="true">↗</i></b>
           <small>{item.action}</small>

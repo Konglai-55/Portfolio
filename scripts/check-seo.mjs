@@ -114,9 +114,10 @@ for (const path of expected) {
   }
   if (original === "/" || original === "/work") {
     const live = [...html.matchAll(/<a [^>]*href="(https:\/\/xinggou\.mjjmc\.xyz\/(?:sites\/[^"]+|islet|pulse|louma))"[^>]*><span><img /g)].map(r => r[1]);
-    assert.equal(live.length, 13, path + " expected thirteen server-rendered covers");
+    assert.equal(live.length, 14, path + " expected fourteen server-rendered covers");
     assert.equal(new Set(live).size, live.length);
-    assert.deepEqual(live.slice(0, 3), ["torq", "tidal", "packgo"].map(key => "https://xinggou.mjjmc.xyz/sites/" + key), path);
+    assert.deepEqual(live.slice(0, 4), ["vyra", "torq", "tidal", "packgo"].map(key => "https://xinggou.mjjmc.xyz/sites/" + key), path);
+    assert.ok(html.includes('src="https://xinggou.mjjmc.xyz/media/vyra/cover.webp?v=20270102"'), path);
     if (original === "/work") {
       const items = entities.find(e => e["@type"] === "ItemList")?.itemListElement;
       assert.equal(items?.length, live.length + 4, path);

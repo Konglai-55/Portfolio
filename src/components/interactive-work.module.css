@@ -7,7 +7,7 @@
 }
 .grid a { grid-column: span 2; text-decoration: none; color: inherit; }
 .grid span { display: block; overflow: hidden; background: var(--brand-paper); }
-.grid img { width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; }
+.grid img { width: 100%; height: auto; }
 .grid b { display: flex; align-items: center; gap: .65em; margin-top: 15px; font-size: clamp(20px,1.65vw,30px); line-height: 1.32; font-weight: 500; letter-spacing: -.025em; }
 .grid small { display: block; margin-top: 7px; font-size: 14px; line-height: 1.65; opacity: .82; }
 .grid i { margin-left: auto; font: 1em/1 var(--font-geist-sans), sans-serif; }
@@ -17,9 +17,10 @@
   .grid a:is(:hover,:focus-visible) img { transform: scale(1.028); }
   .grid a:is(:hover,:focus-visible) i { transform: translate(2px,-3px); }
 }
-@media (min-width:981px) { .grid a:nth-child(n+4):nth-child(-n+7) { grid-column: span 3; } }
+.grid a:first-child { grid-column: 1 / -1; }
+@media (min-width:981px) { .grid a:nth-child(n+5):nth-child(-n+8) { grid-column: span 3; } }
 @media (min-width:651px) and (max-width:980px) {
   .grid a { grid-column: span 3; }
-  .grid a:first-child { grid-column: 1 / -1; }
+  .grid a:nth-child(6) { grid-column: 1 / -1; }
 }
 @media (max-width:650px) { .grid { grid-template-columns: 1fr; gap: 30px; } .grid a { grid-column: auto; } }

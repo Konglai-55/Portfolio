@@ -54,14 +54,14 @@ export function WorkSection() {
           <div className={styles.heading} data-reveal="left">
             <p>我的作品 / Selected archive</p>
             <h2 data-reveal="title">
-              拆开关节，
-              <span>看看线怎么走。</span>
+              送到对岸，
+              <span>要绕多远？</span>
             </h2>
           </div>
 
           <div className={styles.galleryIntro} data-reveal="right">
             <p>
-              这束线能从电机中间穿过去吗？在砺矩试装一次，再去潮汐找一条旧河道，或到打包走拣三单货。
+              先跟越岚的无人机飞过江，再切回货车的路线。起点和终点没变，差的那段路，一眼就看明白了。
             </p>
             <div className={styles.scrollCue}>
               <MoveHorizontal size={18} strokeWidth={1.4} aria-hidden="true" />
