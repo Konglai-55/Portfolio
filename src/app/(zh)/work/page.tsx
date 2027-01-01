@@ -7,7 +7,7 @@ import { projects } from "@/lib/projects";
 import { caseNotes } from "@/lib/case-notes";
 import { pageMetadata, siteUrl, email } from "@/lib/seo";
 
-export const metadata = pageMetadata("网站设计作品集与项目手记", "我是梁熙坤，独立网站设计师和开发者。先试十个能操作的网站，再翻四份项目手记，看看产品目录、医院导航和多语言后台是怎么设计的。", "/work");
+export const metadata = pageMetadata("网站设计作品集与项目手记", "独立网站设计师梁熙坤的互动作品与项目手记。拆解机器人关节、对比卫星影像、试用拣货台，看看企业官网如何帮客户挑产品、选服务。", "/work");
 const notes: Record<string, [string, string]> = {
   "hill-nairobi": ["第一次来医院，先找科室还是先问人？", "HILL 的常见问题页把人工咨询留在问题旁。展开一个答案，其他问题和联系方式还在原处。"],
   "pixel-cafe-montreal": ["一张拼豆图，从店员上传到顾客挑选", "蒙特利尔的店员要给同一张图写三种语言的说明。我把图纸墙和编辑页并排放在手记里，看看哪一项会出现在顾客面前。"],
@@ -20,14 +20,14 @@ const entries = [
 ];
 
 export default function WorkPage() {
-  return <ContentShell title="网站设计作品集" intro="我是梁熙坤，网站的设计和开发都由我负责。第一次来，可以先去回声音乐厅坐坐。挑一个侧座，再换到第七排正中，看看钢琴挪了多远。" path="/work"
+  return <ContentShell title="网站设计作品集" intro="我是梁熙坤，网站的设计和开发都由我负责。前三件是我为三个行业设计的概念官网。想看产品选型，可以先拆开砺矩的机械臂，试试线束能不能穿过电机。" path="/work"
     section={{ title: "案例", href: "/work" }}
     schema={{ "@type": "ItemList", name: "网站设计作品集", numberOfItems: entries.length,
       itemListElement: entries.map(({ name, url }, i) => ({ "@type": "ListItem", position: i + 1, name, url })) }}>
     <nav className={styles.workNav} aria-label="作品目录">
       <a href="#interactive">互动网站 <sup>{exhibits.length}</sup></a>
       <a href="#cases">项目手记 <sup>{projects.length}</sup></a>
-      <a href="https://xinggou.mjjmc.xyz/sites/echo" hrefLang="zh-CN">试坐第七排<span aria-hidden="true"> ↗</span></a>
+      <a href={exhibits[0].url} hrefLang="zh-CN">拆开机械臂<span aria-hidden="true"> ↗</span></a>
     </nav>
     {interactiveWork()}
     <section className={styles.fieldNote}>

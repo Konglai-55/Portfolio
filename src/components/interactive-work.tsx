@@ -3,6 +3,9 @@ import styles from "./interactive-work.module.css";
 
 const studio = "https://xinggou.mjjmc.xyz";
 export const exhibits = [
+  { key: "torq", name: "砺矩动力 TORQ", action: "拆开机械臂的肘关节，量一量线束要穿过多大的孔，再选电机。", alt: "砺矩 T85 关节电机的铜线圈与中空走线" },
+  { key: "tidal", name: "潮汐观测 Tidal", action: "拖动时光镜，找出黄河的旧入海口，再为一段海岸安排复测。", alt: "黄河三角洲两期卫星影像中的新旧河道" },
+  { key: "packgo", name: "打包走 Packgo", action: "在微缩仓库里拣三单货。合在一起走一趟，能少走几米？", alt: "打包走的三排彩色货架、打包台和拣货单" },
   { key: "roll", name: "过片 Roll 36", action: "翻一卷底片，挑几张照片，排成一页接触印样。", alt: "胶片摄影档案里的黑色胶卷与展开的底片" },
   { key: "whale", name: "鲸息", action: "听一段水下录音，再看尾鳍边缘的缺口，认出同一头座头鲸。", alt: "鲸息封面上跃出海面的座头鲸与红日" },
   { key: "doorstory", name: "屋记", action: "老照片里有个细节，能看出当年那扇门往哪边开。", alt: "屋记里老屋的房门" },
@@ -15,7 +18,8 @@ export const exhibits = [
   { key: "pulse", name: "PULSE 08", action: "在三维鼓机上敲一段节奏，导出自己的 WAV 音频。", alt: "PULSE 08 三维鼓机的面板" },
 ].map(item => {
   const study = ["islet", "louma", "pulse"].includes(item.key);
-  const version = ["roll", "whale"].includes(item.key) ? "" : "?v=20261231";
+  const version = ["torq", "tidal", "packgo"].includes(item.key) ? "?v=20270101"
+    : ["roll", "whale"].includes(item.key) ? "" : "?v=20261231";
   return {
     ...item,
     url: studio + (study ? "/" : "/sites/") + item.key,
@@ -31,7 +35,7 @@ export function interactiveWork(home = false) {
         <a key={item.key} href={item.url} hrefLang="zh-CN">
           <span>
             <Image src={item.image} alt={item.alt} width={1280} height={800} unoptimized
-              loading={!home && i < 2 ? "eager" : "lazy"} />
+              loading={!home && i < 3 ? "eager" : "lazy"} />
           </span>
           <b>{item.name}<i aria-hidden="true">↗</i></b>
           <small>{item.action}</small>

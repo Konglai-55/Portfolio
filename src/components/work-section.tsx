@@ -47,21 +47,21 @@ export function WorkSection() {
             <span>01</span>
             Form · Build · Result
           </p>
-          <small>Selected work / 2024—2026</small>
+          <small>Selected work / 2024—2027</small>
         </header>
 
         <div className={styles.headingGrid}>
           <div className={styles.heading} data-reveal="left">
             <p>我的作品 / Selected archive</p>
             <h2 data-reveal="title">
-              先挑一个座位，
-              <span>看舞台换个角度。</span>
+              拆开关节，
+              <span>看看线怎么走。</span>
             </h2>
           </div>
 
           <div className={styles.galleryIntro} data-reveal="right">
             <p>
-              十个可以亲手试的网站。去回声音乐厅换个座位，或在《过片》挑几格底片，印一张自己的接触印样。
+              这束线能从电机中间穿过去吗？在砺矩试装一次，再去潮汐找一条旧河道，或到打包走拣三单货。
             </p>
             <div className={styles.scrollCue}>
               <MoveHorizontal size={18} strokeWidth={1.4} aria-hidden="true" />
